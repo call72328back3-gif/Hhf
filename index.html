@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>attacking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body{
+    margin:0;
+    background:#000;
+    color:#00ff66;
+    font-family: monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+  }
+  .box{
+    width:95%;
+    max-width:480px;
+    border:2px solid red;
+    padding:16px;
+    box-shadow:0 0 20px red;
+  }
+  h1{
+    color:red;
+    text-align:center;
+    margin:0 0 8px;
+  }
+  .warn{
+    color:#ff4444;
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:10px;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink{
+    50%{opacity:.4}
+  }
+  .line{ margin:6px 0; }
+  .bar{
+    height:12px;
+    background:#111;
+    border:1px solid #00ff66;
+    margin:10px 0;
+    overflow:hidden;
+  }
+  .fill{
+    height:100%;
+    width:0%;
+    background:#00ff66;
+  }
+  .status{ color:#00ff66; }
+  .endwarn{
+    color:red;
+    font-size:20px;
+    text-align:center;
+    margin-top:12px;
+    font-weight:bold;
+    display:none;
+  }
+  .demo{
+    margin-top:12px;
+    color:#aaa;
+    font-size:12px;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>⚠ SYSTEM SECURITY SCAN</h1>
+  <div class="warn">WARNING: Suspicious activity detected</div>
+
+  <div class="line">Victim : <b>Noor Alam</b></div>
+  <div class="line">--------------------------------</div>
+
+  <div class="line">Scanning Facebook data...</div>
+  <div class="line">Scanning WhatsApp data...</div>
+  <div class="line">Scanning TikTok data...</div>
+  <div class="line">Scanning Bkash & Nagad...</div>
+
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <div class="line status" id="status">Status : Scanning 0%</div>
+
+  <div class="endwarn" id="endwarn">
+    ⚠ SECURITY RISK DETECTED
+  </div>
+
+  <div class="demo">
+    DEMO / hacking<br>
+     real access •  hacking  </div>
+</ddiv
+
+<script>
+let p = 0;
+const fill = document.getElementById("fill");
+const status = document.getElementById("status");
+const endwarn = document.getElementById("endwarn");
+
+const interval = setInterval(()=>{
+  p++;
+  fill.style.width = p + "%";
+  status.textContent = "Status : Scanning " + p + "%";
+
+  if(p >= 100){
+    clearInterval(interval);
+    status.textContent = "Status : Scan Complete";
+    endwarn.style.display = "block";
+  }
+}, 450); // ~45 seconds
+</script>
+
+</body>
+</html>
